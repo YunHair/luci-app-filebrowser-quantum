@@ -196,7 +196,7 @@ return view.extend({
 		]);
 
 		var mapEl = E('div', { 'class': 'cbi-map fbq-page' }, [
-			E('h2', {}, '基本设置'),
+			E('h2', {}, C.T('Basic Settings')),
 			C.buildCard(null, [grid])
 		]);
 

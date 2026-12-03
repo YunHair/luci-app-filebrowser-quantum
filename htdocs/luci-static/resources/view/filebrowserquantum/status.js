@@ -270,7 +270,7 @@ return view.extend({
 				[C.T('Config Directory'), 'si_cfg',   info.configdir || '—'],
 				[C.T('Config File'),      'si_cfgok',
 					info.config_file_exists ? C.T('present') : C.T('missing')],
-				['Commit',                'si_commit', info.commit || '—']
+				[C.T('Commit'),          'si_commit', info.commit || '—']
 			]), { icon: 'info' }),
 			C.buildCard(C.T('Access Info'), [
 				C.buildKVGrid([
@@ -294,7 +294,7 @@ return view.extend({
 				C.buildLinkBtn(C.T('GitHub Releases'), 'https://github.com/gtsteffaniak/filebrowser/releases', 'box')
 			]), { icon: null });
 
-		var children = [E('h2', {}, '运行状态')];
+		var children = [E('h2', {}, C.T('Status'))];
 		if (status.binary_missing) children.push(buildMissingCard());
 		children.push(bannerEl, metricsGrid, infoGrid, linkCard);
 

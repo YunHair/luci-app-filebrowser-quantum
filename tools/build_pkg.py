@@ -6,8 +6,8 @@
 产物（dist/）：
     luci-app-filebrowser-quantum_<ver>-r<rel>_all.ipk        主包（仅英文原文）
     luci-i18n-filebrowser-quantum-zh-cn_<ver>-r<rel>_all.ipk 翻译包（仅 lmo）
-    luci-app-filebrowser-quantum_<ver>-r<rel>_all.apk         主包（apk-tools v2）
-    luci-i18n-filebrowser-quantum-zh-cn_<ver>-r<rel>_all.apk  翻译包（apk-tools v2）
+    luci-app-filebrowser-quantum_<ver>-r<rel>_all.apk         主包（apk-tools 3.x / ADB v3）
+    luci-i18n-filebrowser-quantum-zh-cn_<ver>-r<rel>_all.apk  翻译包（apk-tools 3.x / ADB v3）
 
 安装路径（对齐 feeds/luci/luci.mk）：
     root/*                              -> /
@@ -18,8 +18,8 @@ ipk 结构（2026 实测）：OpenWrt 的 .ipk 是 gzip 压缩的 tar，外层�
     ./debian-binary（"2.0\\n"）、./data.tar.gz、./control.tar.gz
 按 Debian 的 ar 容器打，opkg 会报 Malformed package file。
 
-apk 结构（apk-tools v2）：多个 gzip 流顺序拼接
-    控制段 gzip(tar(.PKGINFO, .post-install ...)) + 数据段 gzip(tar(文件))
+apk 结构（apk-tools 3.x，OpenWrt 24.10+）：ADB v3 容器，由官方 `apk mkpkg` 生成
+    不支持安装脚本（apk 无 postinst 能力），故 apk 包不含 postinst/prerm/postrm
 未签名包安装需 `apk add --allow-untrusted`。
 
 用法：
@@ -43,7 +43,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG_DIR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from po2lmo import parse_po, build as build_lmo, verify as verify_lmo  # noqa: E402
+from po2lmo import parse_po, build as build_lmo  # noqa: E402
+from verify_lmo import verify as verify_lmo_independent  # noqa: E402
 
 PKG_NAME = "luci-app-filebrowser-quantum"
 APP_NAME = "filebrowserquantum"                    # 前端资源目录 / lmo 文件名
@@ -172,11 +173,22 @@ def collect_main_files():
 
 
 def make_lmo():
+    """生成 lmo，并用**独立实现**的 SFH 反向查表校验。
+
+    注意：绝不能只做「同实现自洽校验」——曾经因为 po2lmo.py 的哈希把 += 写成 ^=，
+    lmo 结构完全合法、自洽校验通过，但真实 LuCI 前端一条都查不到（界面全英文）。
+    verify_lmo.py 里是 cbi.js sfh() 的独立移植，两者互为参照。
+    """
     text = open(PO_FILE, encoding="utf-8").read()
     pairs = [(m, t) for m, t in parse_po(text) if m and t and m != t]
     pairs.sort()
     lmo, n = build_lmo(pairs)
-    verify_lmo(lmo, pairs)
+    ok, problems = verify_lmo_independent(lmo, text)
+    if not ok:
+        raise SystemExit(
+            "[i18n] lmo 校验失败，前端将无法显示中文（共 %d 项）：\n  %s"
+            % (len(problems), "\n  ".join(problems[:10]))
+        )
     return lmo, n
 
 
@@ -361,7 +373,14 @@ def main():
 
     # ---- 翻译包 -----------------------------------------------------------
     i18n_rel = "usr/lib/lua/luci/i18n/%s.zh-cn.lmo" % APP_NAME
-    i18n_items = [(i18n_rel, lmo, 0o644)]
+    # 与 feeds/luci/luci.mk 的 LuciTranslation 保持一致：翻译包额外注册语言显示名，
+    # 否则「系统 → 语言和界面」里可能看不到「简体中文」这一项。
+    uci_rel = "etc/uci-defaults/luci-i18n-filebrowser-quantum-zh-cn"
+    uci_body = (
+        "uci set luci.languages.zh_cn='\u7b80\u4f53\u4e2d\u6587'\n"
+        "uci commit luci\n"
+    ).encode("utf-8")
+    i18n_items = [(i18n_rel, lmo, 0o644), (uci_rel, uci_body, 0o644)]
     i18n_ctrl = (
         "Package: %s\n"
         "Version: %s-r%s\n"

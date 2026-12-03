@@ -64,10 +64,10 @@ def sfh_hash(data, init):
     h = (h + (h >> 5)) & MASK
     h ^= (h << 4) & MASK
     h &= MASK
-    h ^= (h >> 17)
+    h = (h + (h >> 17)) & MASK
     h ^= (h << 25) & MASK
     h &= MASK
-    h ^= (h >> 6)
+    h = (h + (h >> 6)) & MASK
     return h & MASK
 
 

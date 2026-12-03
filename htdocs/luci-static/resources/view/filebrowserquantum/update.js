@@ -25,7 +25,7 @@ var ctx = {};      // 当前页面用到的配置快照
 var pollers = {};  // 各阶段轮询器
 
 var ARCH_OPTIONS = [
-	{ v: 'auto',    l: 'auto' },
+	{ v: 'auto',    l: null },   // null = 渲染时取 C.T('Auto-detect')
 	{ v: 'amd64',   l: 'amd64 (x86_64)' },
 	{ v: 'arm64',   l: 'arm64 (aarch64)' },
 	{ v: 'armv7',   l: 'armv7' },
@@ -72,7 +72,7 @@ function buildUpdateCard(cfg, info) {
 			return E('option', {
 				value: o.v,
 				selected: o.v === (cfg.arch || 'auto') ? 'selected' : null
-			}, o.l);
+			}, o.l || C.T('Auto-detect'));
 		}));
 
 	var sourceGroup = C.buildFormGroup(null, [
@@ -607,7 +607,7 @@ return view.extend({
 		logCard.classList.add('is-wide');
 
 		var mapEl = E('div', { 'class': 'cbi-map fbq-page' }, [
-			E('h2', {}, '下载更新'),
+			E('h2', {}, C.T('Update')),
 			cols,
 			logCard
 		]);

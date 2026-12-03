@@ -1,6 +1,6 @@
 {
 	"admin/services/filebrowser-quantum": {
-		"title": "Filebrowser-Quantum",
+		"title": "FileBrowser Quantum",
 		"order": 55,
 		"action": {
 			"type": "firstchild"
@@ -12,7 +12,7 @@
 		}
 	},
 	"admin/services/filebrowser-quantum/status": {
-		"title": "运行状态",
+		"title": "Status",
 		"order": 10,
 		"action": {
 			"type": "view",
@@ -25,7 +25,7 @@
 		}
 	},
 	"admin/services/filebrowser-quantum/config": {
-		"title": "基本设置",
+		"title": "Basic Settings",
 		"order": 20,
 		"action": {
 			"type": "view",
@@ -38,7 +38,7 @@
 		}
 	},
 	"admin/services/filebrowser-quantum/update": {
-		"title": "下载更新",
+		"title": "Update",
 		"order": 30,
 		"action": {
 			"type": "view",

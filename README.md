@@ -49,10 +49,10 @@ make package/luci-app-filebrowser-quantum/compile V=s
 产物位于 `bin/packages/<arch>/luci/`（或 `packages_ci/`），主包与翻译包各一份：
 
 ```
-luci-app-filebrowser-quantum_1.1-r1_all.ipk            # 主包（英文原文）
-luci-app-filebrowser-quantum_1.1-r1_all.apk
-luci-i18n-filebrowser-quantum-zh-cn_1.1-r1_all.ipk     # 简体中文翻译包
-luci-i18n-filebrowser-quantum-zh-cn_1.1-r1_all.apk
+luci-app-filebrowser-quantum_1.1-r2_all.ipk            # 主包（英文原文）
+luci-app-filebrowser-quantum_1.1-r2_all.apk
+luci-i18n-filebrowser-quantum-zh-cn_1.1-r2_all.ipk     # 简体中文翻译包
+luci-i18n-filebrowser-quantum-zh-cn_1.1-r2_all.apk
 ```
 
 ### 方式二：在 OpenWrt SDK 中单独编译
@@ -72,22 +72,44 @@ python3 tools/build_pkg.py          # 四个包全部产出到 dist/
 apk 由 apk-tools 3.x 的 `mkpkg` 生成。若 `apk` 不在 PATH，用 `APK_TOOL=/path/to/apk` 指定；
 找不到工具时只产 ipk（不会生成坏包）。
 
+打包时会自动做一次 **lmo 反向查表校验**（`tools/verify_lmo.py`）：用 LuCI 前端
+`cbi.js` 里 `sfh()` 的独立移植算出每条 msgid 的哈希，再到 lmo 索引里反查。
+任何一条查不到就直接中断打包——避免出现「包能装、界面却全英文」的哑巴亏。
+
+单独跑校验：
+
+```bash
+python3 tools/po2lmo.py   po/zh_Hans/filebrowserquantum.po /tmp/x.lmo
+python3 tools/verify_lmo.py /tmp/x.lmo po/zh_Hans/filebrowserquantum.po
+```
+
 ### 安装
 
 **主包只有英文。** 需要中文界面时再装对应的翻译包，两者版本必须一致。
 
 ```bash
 # opkg（传统固件）
-opkg install luci-app-filebrowser-quantum_1.1-r1_all.ipk
-opkg install luci-i18n-filebrowser-quantum-zh-cn_1.1-r1_all.ipk
+opkg install luci-app-filebrowser-quantum_1.1-r2_all.ipk
+opkg install luci-i18n-filebrowser-quantum-zh-cn_1.1-r2_all.ipk
 
 # apk（OpenWrt 24.10+ / 25.12，未签名包需 --allow-untrusted）
-apk add --allow-untrusted ./luci-app-filebrowser-quantum_1.1-r1_all.apk
-apk add --allow-untrusted ./luci-i18n-filebrowser-quantum-zh-cn_1.1-r1_all.apk
+apk add --allow-untrusted ./luci-app-filebrowser-quantum_1.1-r2_all.apk
+apk add --allow-untrusted ./luci-i18n-filebrowser-quantum-zh-cn_1.1-r2_all.apk
 ```
 
 翻译包依赖主包，单独安装会被包管理器拒绝。安装后在「系统 → 系统 → 语言和界面」选择
 `简体中文`（或 `uci set luci.languages.zh_Hans=...`）即可生效。
+
+翻译走 LuCI 标准机制：`.lmo` 装到 `/usr/lib/lua/luci/i18n/`，LuCI 服务端按
+`*.zh-cn.lmo` 通配符整目录加载，前端 `cbi.js` 的 `_()` 再按 SFH 哈希查表。
+因此**源码里不内置中文词表**，主包永远是纯英文。
+
+若装完仍是英文，按顺序排查：
+
+1. `opkg list-installed | grep filebrowser-quantum` 确认翻译包真的装上了；
+2. `ls -l /usr/lib/lua/luci/i18n/ | grep filebrowserquantum` 确认 lmo 存在（约 13 KB）；
+3. `uci get luci.main.lang` 是否为 `zh-cn`（不是 `auto` 时浏览器语言被忽略）；
+4. 强制刷新浏览器（`Ctrl+F5`），LuCI 会缓存静态资源。
 
 安装后在 LuCI 菜单 **服务 → FileBrowser Quantum** 中打开。
 
@@ -95,7 +117,7 @@ apk add --allow-untrusted ./luci-i18n-filebrowser-quantum-zh-cn_1.1-r1_all.apk
 
 ## 4. 快速上手
 
-1. 进入 **服务 → Filebrowser-Quantum → 下载更新**，点击 **检查更新**，在版本列表中点 **安装**。
+1. 进入 **服务 → FileBrowser Quantum → 下载更新**，点击 **检查更新**，在版本列表中点 **安装**。
 2. 到 **基本设置** 页确认：
    - `二进制程序路径`：默认 `/usr/bin/filebrowser`
    - `配置目录`：默认 `/etc/filebrowser`
@@ -122,7 +144,8 @@ luci-app-filebrowser-quantum/
 │       ├── status.js                       运行状态页
 │       ├── config.js                       基本设置页
 │       └── update.js                       下载更新页
-├── po/zh_Hans/filebrowserquantum.po        中文翻译（英文 msgid → 中文 msgstr，130 条）
+├── po/zh_Hans/filebrowserquantum.po        中文翻译（英文 msgid → 中文 msgstr，299 条）
+├── tools/                                  构建与校验脚本（不装进固件）
 └── root/                                    → 固件根目录
     ├── etc/config/filebrowser_quantum      UCI 配置（conffiles，升级保留）
     ├── etc/init.d/filebrowser-quantum      procd 服务脚本

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: luci-app-filebrowser-quantum 1.0.18\n"
+"Project-Id-Version: luci-app-filebrowser-quantum 1.1\n"
 "Language: zh_Hans\n"
 "Language-Team: Chinese (Simplified)\n"
 "MIME-Version: 1.0\n"
@@ -8,11 +8,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "(fresh install only; log in with it directly - no need to set a password here. Ignore this if you have already changed it.)"
-msgstr "（仅全新安装时有效，可直接用它登录，无需在此设置；若已改过密码请忽略）"
-
 msgid "(No log)"
 msgstr "暂无日志"
+
+msgid "(fresh install only; log in with it directly - no need to set a password here. Ignore this if you have already changed it.)"
+msgstr "（仅全新安装时有效，可直接用它登录，无需在此设置；若已改过密码请忽略）"
 
 msgid "(triggers daily, the interval is enforced by the script)"
 msgstr "（每天触发，间隔由脚本判定）"
@@ -119,6 +119,9 @@ msgstr "缓存已清理。"
 msgid "Cancel"
 msgstr "取消"
 
+msgid "Cannot reach github.com. Set a GitHub mirror above (e.g. https://ghfast.top/), then retry."
+msgstr "无法访问 github.com。请在上方填写 GitHub 加速镜像（如 https://ghfast.top/）后重试。"
+
 msgid "Check & Install"
 msgstr "检查与安装"
 
@@ -133,6 +136,9 @@ msgstr "立即检查并安装最新版本？"
 
 msgid "Check failed"
 msgstr "检查失败"
+
+msgid "Check timed out. If github.com is unreachable, set a GitHub mirror below and retry."
+msgstr "检查超时。若无法直连 GitHub，请在下方填写加速镜像后重试。"
 
 msgid "Check upstream on schedule; download and install only when behind"
 msgstr "按计划检查上游，仅在落后时下载安装"
@@ -163,6 +169,9 @@ msgstr "点击「检查更新」列出适用于当前架构的版本"
 
 msgid "Click Check Upstream to list releases for this architecture"
 msgstr "点击「检查更新」列出适用于当前架构的版本"
+
+msgid "Commit"
+msgstr "提交"
 
 msgid "Common prefix ends with /, e.g. https://ghfast.top/ . Leave empty for direct access."
 msgstr "常用前缀以 / 结尾，如 https://ghfast.top/ 。留空则直连。"
@@ -491,6 +500,9 @@ msgstr "说明：FileBrowser Quantum 在 Web 界面里的设置会写回 config.
 msgid "Note: official binaries exist only for amd64 / arm64 / armv6 / armv7 / riscv64; other architectures such as mips must provide the binary manually. No checksum files are published; integrity is checked via ELF magic and self-reported version."
 msgstr "说明：官方仅提供 amd64 / arm64 / armv6 / armv7 / riscv64 的二进制；mips 等架构需自行提供程序。下载无校验文件，插件通过 ELF 魔数与二进制自报版本确认完整性。"
 
+msgid "Nothing to save was received. Please reload the page and try again."
+msgstr "没有收到要保存的内容，请刷新页面后重试。"
+
 msgid "Numeric fields cannot be negative"
 msgstr "数值项不能为负数"
 
@@ -629,9 +641,6 @@ msgstr "运行状态"
 msgid "Runtime Log"
 msgstr "运行日志"
 
-msgid "Set New Password"
-msgstr "设置新密码"
-
 msgid "STARTING"
 msgstr "启动中"
 
@@ -649,9 +658,6 @@ msgstr "保存设置"
 
 msgid "Save failed"
 msgstr "保存失败"
-
-msgid "Save failed: "
-msgstr "保存失败："
 
 msgid "Saved"
 msgstr "已保存"
@@ -677,11 +683,11 @@ msgstr "服务状态"
 msgid "Set Admin Password"
 msgstr "设置管理员密码"
 
+msgid "Set New Password"
+msgstr "设置新密码"
+
 msgid "Set binary and config paths, service behaviour and update schedule."
 msgstr "设置程序与配置路径、服务行为及更新计划。"
-
-msgid "Set password failed: "
-msgstr "设置失败："
 
 msgid "Sets http.port in config.yaml; applies on first generation or rebuild only"
 msgstr "写入 config.yaml 的 http.port；仅首次生成或重建配置时生效"
@@ -752,9 +758,6 @@ msgstr "成功"
 msgid "Task Log"
 msgstr "本次任务日志"
 
-msgid "Task state: "
-msgstr "任务状态："
-
 msgid "Temporary directory cleared."
 msgstr "临时目录已清理。"
 
@@ -763,6 +766,9 @@ msgstr "未检测到 FileBrowser 程序。可在此下载后启动服务，或�
 
 msgid "The FileBrowser executable is missing. Download it to start the service, or set a custom path on the Configuration page."
 msgstr "未检测到 FileBrowser 程序。可在此下载后启动服务，或到「配置」页自定义路径。"
+
+msgid "The background service did not respond. Restart rpcd (or the router) and retry."
+msgstr "后台接口无响应，请重启 rpcd（或路由器）后重试。"
 
 msgid "The binary will be replaced and the service restarted."
 msgstr "程序文件将被替换，随后服务会重启。"
@@ -778,6 +784,9 @@ msgstr "主题：%s（点击切换）"
 
 msgid "Theme: Auto (follow system)"
 msgstr "主题：自动（跟随系统）"
+
+msgid "These items were not saved"
+msgstr "以下项目未能写入"
 
 msgid "This only clears cached downloads and logs, it does not affect the current binary or configuration."
 msgstr "仅清空下载缓存与日志，不影响当前程序与配置。"
@@ -808,6 +817,9 @@ msgstr "不限制重试次数"
 
 msgid "Unsupported format"
 msgstr "不支持的格式"
+
+msgid "Update"
+msgstr "下载更新"
 
 msgid "Update Settings"
 msgstr "更新设置"
@@ -892,18 +904,3 @@ msgstr "秒"
 
 msgid "stable = stable releases; beta = all releases"
 msgstr "stable 为稳定版，beta 包含预览版"
-
-msgid "These items were not saved"
-msgstr "以下项目未能写入"
-
-msgid "Check timed out. If github.com is unreachable, set a GitHub mirror below and retry."
-msgstr "检查超时。若无法直连 GitHub，请在下方填写加速镜像后重试。"
-
-msgid "The background service did not respond. Restart rpcd (or the router) and retry."
-msgstr "后台接口无响应，请重启 rpcd（或路由器）后重试。"
-
-msgid "Cannot reach github.com. Set a GitHub mirror above (e.g. https://ghfast.top/), then retry."
-msgstr "无法访问 github.com。请在上方填写 GitHub 加速镜像（如 https://ghfast.top/）后重试。"
-
-msgid "Nothing to save was received. Please reload the page and try again."
-msgstr "没有收到要保存的内容，请刷新页面后重试。"
