@@ -5,8 +5,8 @@ LUCI_DEPENDS:=+luci-base +curl +ca-certificates +ucode +ucode-mod-fs
 LUCI_PKGARCH:=all
 
 PKG_NAME:=luci-app-filebrowser-quantum
-PKG_VERSION:=1.1
-PKG_RELEASE:=3
+PKG_VERSION:=1.1.1
+PKG_RELEASE:=1
 PKG_PO_VERSION:=$(PKG_VERSION)
 
 LUCI_MINIFY_JS:=0
